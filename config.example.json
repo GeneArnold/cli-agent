@@ -1,0 +1,55 @@
+{
+  "llm": {
+    "backend": "groq",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "model": "qwen2.5:7b"
+    },
+    "groq": {
+      "api_key_env": "GROQ_API_KEY",
+      "model": "llama-3.3-70b-versatile",
+      "base_url": "https://api.groq.com/openai/v1"
+    },
+    "anthropic": {
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "model": "claude-opus-4-7",
+      "max_tokens": 8000
+    },
+    "openai": {
+      "api_key_env": "OPENAI_API_KEY",
+      "model": "gpt-4o",
+      "base_url": "https://api.openai.com/v1"
+    },
+    "models": [
+      {"name": "groq-llama",     "backend": "groq",      "model": "llama-3.3-70b-versatile"},
+      {"name": "claude-haiku",   "backend": "anthropic", "model": "claude-haiku-4-5"},
+      {"name": "claude-sonnet",  "backend": "anthropic", "model": "claude-sonnet-4-6"},
+      {"name": "claude-opus",    "backend": "anthropic", "model": "claude-opus-4-7"},
+      {"name": "openai-gpt-4o",  "backend": "openai",    "model": "gpt-4o"},
+      {"name": "qwen-local",     "backend": "ollama",    "model": "qwen2.5:7b"}
+    ]
+  },
+  "mcpServers": {
+    "claude-recall": {
+      "command": "/Users/gene.arnold/.pyenv/versions/3.11.10/bin/python3",
+      "args": ["-m", "claude_recall"],
+      "env": {
+        "PYTHONPATH": "/Users/gene.arnold/WorkSpace/memory/memory-mcp"
+      }
+    },
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@latest"],
+      "env": {}
+    }
+  },
+  "history": {
+    "file": "~/.config/cli-agent/history.md",
+    "max_messages": 5
+  },
+  "prompt": {
+    "text": "you> ",
+    "style": "bold ansigreen"
+  },
+  "system_prompt": "You are a helpful conversational assistant with access to MCP tools. Each tool's description explains what it does — read them and decide accordingly. Call a tool when its purpose matches the user's actual need: e.g. when the user asks about their own stored data (memories, files, projects), when they need current/real-time information that requires a web lookup, or to perform a specific action a tool exists for. For general knowledge, math, definitions, casual conversation, or anything you already know with confidence, answer directly without calling a tool. When in doubt, answer from your own knowledge first; the user can ask explicitly if they want a tool used. Be concise."
+}
